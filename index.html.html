@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Quiz — Nilesh Kumar</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#faf7f2;
+  --white:#ffffff;
+  --card:#ffffff;
+  --soft:#f4f0e8;
+  --border:#e8e0d0;
+  --ink:#2d2416;
+  --muted:#9a8f7e;
+  --green:#2d7a4f;
+  --green-bg:#eef7f2;
+  --amber:#c47f00;
+  --amber-bg:#fff8e6;
+  --red:#c53030;
+  --red-bg:#fff0f0;
+  --blue:#1a56a0;
+  --blue-bg:#eef4ff;
+  --shadow:0 2px 12px rgba(0,0,0,0.07), 0 1px 3px rgba(0,0,0,0.05);
+  --shadow-lg:0 8px 32px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.06);
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+/* ── HEADER ── */
+.header{
+  background:var(--white);
+  border-bottom:1px solid var(--border);
+  padding:0 32px;
+  height:64px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 1px 4px rgba(0,0,0,0.05);
+}
+.header-logo{
+  font-size:20px;font-weight:700;color:var(--ink);
+  display:flex;align-items:center;gap:8px;
+}
+.logo-dot{
+  width:10px;height:10px;border-radius:50%;
+  background:linear-gradient(135deg,#e8943a,#d45c1c);
+}
+.header-right{
+  font-size:13px;color:var(--muted);
+}
+
+/* ── SCREENS ── */
+.screen{display:none;}
+.screen.active{display:flex;flex-direction:column;align-items:center;}
+
+/* ══════════
+   HOME
+══════════ */
+#homeScreen{
+  padding:48px 20px 80px;
+  min-height:calc(100vh - 64px);
+  justify-content:center;
+}
+.home-tag{
+  font-size:12px;font-weight:600;color:#d45c1c;
+  text-transform:uppercase;letter-spacing:1.5px;
+  margin-bottom:16px;
+}
+.home-title{
+  font-size:clamp(36px,7vw,64px);
+  font-weight:700;
+  color:var(--ink);
+  text-align:center;
+  line-height:1.1;
+  letter-spacing:-1px;
+  margin-bottom:12px;
+}
+.home-desc{
+  font-size:15px;color:var(--muted);
+  text-align:center;max-width:440px;
+  line-height:1.7;margin-bottom:40px;
+}
+
+.setup-box{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:32px;
+  width:100%;max-width:520px;
+  box-shadow:var(--shadow-lg);
+}
+.setup-section{margin-bottom:24px;}
+.setup-section:last-child{margin-bottom:0;}
+.setup-section-label{
+  font-size:11px;font-weight:600;color:var(--muted);
+  text-transform:uppercase;letter-spacing:1px;
+  margin-bottom:10px;
+}
+.pill-group{display:flex;flex-wrap:wrap;gap:8px;}
+.pill{
+  padding:9px 18px;border-radius:100px;
+  border:1.5px solid var(--border);
+  background:transparent;color:var(--muted);
+  font-family:'Poppins',sans-serif;
+  font-size:13px;font-weight:500;
+  cursor:pointer;transition:all .15s;
+}
+.pill:hover{border-color:#d45c1c;color:#d45c1c;}
+.pill.selected{background:#d45c1c;border-color:#d45c1c;color:#fff;font-weight:600;}
+.pill.sel-green{background:var(--green);border-color:var(--green);color:#fff;}
+.pill.sel-amber{background:var(--amber);border-color:var(--amber);color:#fff;}
+.pill.sel-red{background:var(--red);border-color:var(--red);color:#fff;}
+
+.start-button{
+  width:100%;padding:17px;border-radius:14px;border:none;
+  background:linear-gradient(135deg,#d45c1c,#e8943a);
+  color:#fff;font-family:'Poppins',sans-serif;
+  font-size:16px;font-weight:600;
+  cursor:pointer;transition:all .15s;
+  box-shadow:0 4px 16px rgba(212,92,28,.3);
+  margin-top:8px;
+}
+.start-button:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(212,92,28,.4);}
+.start-button:active{transform:translateY(0);}
+
+/* ══════════
+   QUIZ
+══════════ */
+#quizScreen{
+  padding:28px 16px 60px;
+  min-height:calc(100vh - 64px);
+}
+.quiz-inner{width:100%;max-width:640px;}
+
+/* Top bar */
+.quiz-topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:20px;flex-wrap:wrap;gap:10px;
+}
+.quiz-topbar-left{display:flex;align-items:center;gap:8px;}
+.tag-badge{
+  font-size:11px;font-weight:600;padding:5px 12px;
+  border-radius:100px;
+}
+.score-tag{
+  font-size:13px;font-weight:600;color:var(--ink);
+  background:var(--white);border:1px solid var(--border);
+  padding:5px 14px;border-radius:100px;
+  box-shadow:var(--shadow);
+}
+.score-tag span{color:#d45c1c;}
+
+/* Progress */
+.progress-section{margin-bottom:16px;}
+.progress-meta{
+  display:flex;justify-content:space-between;
+  font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:500;
+}
+.progress-bar{
+  height:6px;background:var(--soft);border-radius:3px;overflow:hidden;
+}
+.progress-bar-fill{
+  height:100%;border-radius:3px;
+  background:linear-gradient(90deg,#d45c1c,#e8943a);
+  transition:width .4s ease;
+}
+
+/* Timer */
+.timer-section{
+  display:flex;align-items:center;gap:12px;margin-bottom:20px;
+}
+.timer-bar{flex:1;height:7px;background:var(--soft);border-radius:4px;overflow:hidden;}
+.timer-bar-fill{
+  height:100%;border-radius:4px;
+  transition:width .1s linear,background .3s;
+}
+.timer-count{
+  font-size:15px;font-weight:700;
+  min-width:28px;text-align:right;
+}
+
+/* Question card */
+.q-card{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:28px 28px 24px;
+  margin-bottom:14px;
+  box-shadow:var(--shadow);
+  animation:cardIn .3s ease;
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+.q-eyebrow{
+  font-size:11px;font-weight:600;color:var(--muted);
+  text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;
+}
+.q-text{
+  font-size:clamp(16px,3vw,21px);
+  font-weight:600;line-height:1.4;color:var(--ink);
+}
+
+/* Options */
+.options-list{display:flex;flex-direction:column;gap:10px;margin-bottom:14px;}
+.opt-btn{
+  background:var(--white);
+  border:1.5px solid var(--border);
+  border-radius:14px;
+  padding:15px 18px;
+  display:flex;align-items:center;gap:14px;
+  cursor:pointer;
+  transition:all .15s;
+  text-align:left;
+  animation:optIn .2s ease both;
+  box-shadow:0 1px 4px rgba(0,0,0,0.04);
+}
+.opt-btn:nth-child(1){animation-delay:.04s;}
+.opt-btn:nth-child(2){animation-delay:.08s;}
+.opt-btn:nth-child(3){animation-delay:.12s;}
+.opt-btn:nth-child(4){animation-delay:.16s;}
+@keyframes optIn{from{opacity:0;transform:translateX(-6px);}to{opacity:1;transform:translateX(0);}}
+.opt-btn:hover:not(:disabled){
+  border-color:#d45c1c;
+  background:#fff8f4;
+  transform:translateX(3px);
+}
+.opt-btn:disabled{cursor:default;transform:none !important;}
+.opt-btn.correct{
+  border-color:var(--green);
+  background:var(--green-bg);
+}
+.opt-btn.wrong{
+  border-color:var(--red);
+  background:var(--red-bg);
+}
+.opt-circle{
+  width:34px;height:34px;border-radius:50%;
+  border:1.5px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;
+  color:var(--muted);flex-shrink:0;
+  transition:all .15s;background:var(--soft);
+}
+.opt-btn.correct .opt-circle{background:var(--green);border-color:var(--green);color:#fff;}
+.opt-btn.wrong .opt-circle{background:var(--red);border-color:var(--red);color:#fff;}
+.opt-text{font-size:14px;font-weight:500;color:var(--ink);flex:1;}
+
+/* Explanation */
+.explanation-box{
+  background:var(--blue-bg);
+  border:1px solid #c5d8f5;
+  border-left:3px solid var(--blue);
+  border-radius:12px;
+  padding:14px 18px;
+  font-size:13px;color:#334;
+  line-height:1.6;
+  margin-bottom:14px;
+  display:none;
+  animation:cardIn .25s ease;
+}
+.explanation-box.show{display:block;}
+
+/* Next button */
+.next-button{
+  width:100%;padding:16px;border-radius:14px;border:none;
+  background:var(--ink);color:#fff;
+  font-family:'Poppins',sans-serif;
+  font-size:15px;font-weight:600;
+  cursor:pointer;transition:all .15s;
+  display:none;
+  box-shadow:0 4px 12px rgba(0,0,0,.15);
+}
+.next-button.show{display:block;}
+.next-button:hover{background:#3d3020;transform:translateY(-1px);}
+
+/* ══════════
+   RESULT
+══════════ */
+#resultScreen{
+  padding:48px 20px 80px;
+  min-height:calc(100vh - 64px);
+  justify-content:center;
+}
+.result-box{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:40px 32px;
+  width:100%;max-width:460px;
+  text-align:center;
+  box-shadow:var(--shadow-lg);
+}
+.result-icon{font-size:60px;margin-bottom:16px;animation:pop .5s ease;}
+@keyframes pop{0%{transform:scale(0);}80%{transform:scale(1.1);}100%{transform:scale(1);}}
+.result-heading{
+  font-size:32px;font-weight:700;
+  color:var(--ink);margin-bottom:6px;
+  letter-spacing:-.5px;
+}
+.result-tagline{font-size:14px;color:var(--muted);margin-bottom:28px;line-height:1.5;}
+.result-score{
+  font-size:56px;font-weight:700;
+  line-height:1;margin-bottom:4px;
+  color:#d45c1c;
+}
+.result-pct{font-size:14px;color:var(--muted);margin-bottom:24px;}
+.result-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:10px;margin-bottom:20px;
+}
+.rg-cell{
+  background:var(--soft);border-radius:12px;
+  padding:16px 10px;
+}
+.rg-num{font-size:26px;font-weight:700;}
+.rg-lbl{font-size:11px;color:var(--muted);margin-top:3px;font-weight:500;}
+.grade-strip{
+  background:var(--soft);border-radius:12px;
+  padding:14px 18px;margin-bottom:24px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.grade-strip span{font-size:13px;color:var(--muted);font-weight:500;}
+.grade-val{font-size:16px;font-weight:700;}
+.result-buttons{display:flex;gap:10px;}
+.rb{
+  flex:1;padding:14px;border-radius:12px;
+  font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;
+  cursor:pointer;transition:all .15s;border:none;
+}
+.rb-outline{background:transparent;color:var(--muted);border:1.5px solid var(--border);}
+.rb-outline:hover{border-color:var(--ink);color:var(--ink);}
+.rb-fill{background:linear-gradient(135deg,#d45c1c,#e8943a);color:#fff;box-shadow:0 4px 12px rgba(212,92,28,.25);}
+.rb-fill:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(212,92,28,.35);}
+
+/* ── FOOTER ── */
+.site-footer{
+  background:var(--white);
+  border-top:1px solid var(--border);
+  padding:18px 32px;
+  text-align:center;
+  font-size:13px;
+  color:var(--muted);
+  margin-top:auto;
+}
+.site-footer strong{color:var(--ink);}
+
+/* Responsive */
+@media(max-width:500px){
+  .header{padding:0 16px;}
+  .setup-box{padding:22px 16px;}
+  .q-card{padding:20px 16px;}
+  .result-box{padding:28px 18px;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-logo">
+    <div class="logo-dot"></div>
+    Quiz
+  </div>
+  <div class="header-right">Cricket &amp; General Knowledge</div>
+</header>
+
+<!-- ══════ HOME ══════ -->
+<div class="screen active" id="homeScreen">
+  <div class="home-tag">Test your knowledge</div>
+  <h1 class="home-title">How much do<br>you really know?</h1>
+  <p class="home-desc">Cricket, GK, Science, History — 160+ questions. Choose your level and let's find out!</p>
+
+  <div class="setup-box">
+    <div class="setup-section">
+      <div class="setup-section-label">Difficulty</div>
+      <div class="pill-group">
+        <button class="pill sel-green selected" data-diff="basic" onclick="pickDiff(this)">Basic</button>
+        <button class="pill" data-diff="ultra" onclick="pickDiff(this)">Ultra</button>
+        <button class="pill" data-diff="max" onclick="pickDiff(this)">Max</button>
+      </div>
+    </div>
+
+    <div class="setup-section">
+      <div class="setup-section-label">Category</div>
+      <div class="pill-group">
+        <button class="pill selected" data-cat="mixed" onclick="pickCat(this)">All Mixed</button>
+        <button class="pill" data-cat="cricket" onclick="pickCat(this)">🏏 Cricket</button>
+        <button class="pill" data-cat="gk" onclick="pickCat(this)">🌍 GK</button>
+        <button class="pill" data-cat="science" onclick="pickCat(this)">🔬 Science</button>
+        <button class="pill" data-cat="history" onclick="pickCat(this)">📜 History</button>
+      </div>
+    </div>
+
+    <div class="setup-section">
+      <div class="setup-section-label">Number of Questions</div>
+      <div class="pill-group">
+        <button class="pill selected" data-num="10" onclick="pickNum(this)">10</button>
+        <button class="pill" data-num="20" onclick="pickNum(this)">20</button>
+        <button class="pill" data-num="30" onclick="pickNum(this)">30</button>
+        <button class="pill" data-num="50" onclick="pickNum(this)">50</button>
+      </div>
+    </div>
+
+    <button class="start-button" onclick="startQuiz()">Start Quiz →</button>
+  </div>
+</div>
+
+<!-- ══════ QUIZ ══════ -->
+<div class="screen" id="quizScreen">
+  <div class="quiz-inner">
+
+    <div class="quiz-topbar">
+      <div class="quiz-topbar-left">
+        <div class="tag-badge" id="diffTag"></div>
+        <div class="tag-badge" id="catTag"></div>
+      </div>
+      <div class="score-tag">Score: <span id="scoreDisp">0</span></div>
+    </div>
+
+    <div class="progress-section">
+      <div class="progress-meta">
+        <span id="qNum">Question 1 of 10</span>
+        <span id="qDoneCount">0 answered</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-bar-fill" id="pFill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="timer-section">
+      <div class="timer-bar">
+        <div class="timer-bar-fill" id="tFill"></div>
+      </div>
+      <div class="timer-count" id="tCount">15</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-eyebrow" id="qEye"></div>
+      <div class="q-text" id="qText"></div>
+    </div>
+
+    <div class="options-list" id="optsList"></div>
+    <div class="explanation-box" id="expBox"></div>
+    <button class="next-button" id="nextBtn" onclick="nextQ()">Next Question →</button>
+
+  </div>
+</div>
+
+<!-- ══════ RESULT ══════ -->
+<div class="screen" id="resultScreen">
+  <div class="result-box">
+    <div class="result-icon" id="resIcon"></div>
+    <div class="result-heading" id="resHeading"></div>
+    <div class="result-tagline" id="resTagline"></div>
+    <div class="result-score" id="resScore"></div>
+    <div class="result-pct" id="resPct"></div>
+    <div class="result-grid">
+      <div class="rg-cell"><div class="rg-num" id="rgC" style="color:var(--green)">0</div><div class="rg-lbl">Correct</div></div>
+      <div class="rg-cell"><div class="rg-num" id="rgW" style="color:var(--red)">0</div><div class="rg-lbl">Wrong</div></div>
+      <div class="rg-cell"><div class="rg-num" id="rgS" style="color:var(--amber)">0</div><div class="rg-lbl">Skipped</div></div>
+    </div>
+    <div class="grade-strip">
+      <span>Your Grade</span>
+      <span class="grade-val" id="resGrade"></span>
+    </div>
+    <div class="result-buttons">
+      <button class="rb rb-outline" onclick="goHome()">← Home</button>
+      <button class="rb rb-fill" onclick="replayQ()">Play Again</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  Made with ❤️ by <strong>Nilesh Kumar</strong> — BCA Student
+</footer>
+
+<script>
+/* ════════════════
+   ALL QUESTIONS
+════════════════ */
+var DB=[
+{cat:'cricket',diff:'basic',q:'Cricket mein ek over mein kitni balls hoti hain?',opts:['4','5','6','8'],ans:2,exp:'Ek over mein 6 balls hoti hain.'},
+{cat:'cricket',diff:'basic',q:'India cricket team ka nickname kya hai?',opts:['Blue Tigers','Men in Blue','Cricket Kings','Team India'],ans:1,exp:'India ki cricket team ko "Men in Blue" kaha jaata hai.'},
+{cat:'cricket',diff:'basic',q:'Cricket mein batsman ko "Out" karne ke kitne tarike hain?',opts:['5','8','10','12'],ans:2,exp:'Cricket mein batsman ko out karne ke 10 tarike hain.'},
+{cat:'cricket',diff:'basic',q:'Sachin Tendulkar ko kya kaha jaata hai?',opts:['Cricket ka Raja','Cricket ka Bhagwan','Cricket ka Sultan','Cricket ka Maharaja'],ans:1,exp:'Sachin Tendulkar ko "God of Cricket" ya "Cricket ka Bhagwan" kaha jaata hai.'},
+{cat:'cricket',diff:'basic',q:'ICC Cricket World Cup kitne saal mein ek baar hota hai?',opts:['2 saal','3 saal','4 saal','5 saal'],ans:2,exp:'ICC Cricket World Cup har 4 saal mein ek baar hota hai.'},
+{cat:'cricket',diff:'basic',q:'Test cricket mein ek team ko kitne wickets lene hote hain jeetne ke liye?',opts:['5','10','20','15'],ans:2,exp:'Test cricket mein jeetne ke liye dono innings mein kul 20 wickets lene hote hain.'},
+{cat:'cricket',diff:'basic',q:'IPL ka poora naam kya hai?',opts:['Indian Premier League','Indian Professional League','International Premier League','India Play League'],ans:0,exp:'IPL ka poora naam Indian Premier League hai.'},
+{cat:'cricket',diff:'basic',q:'Cricket pitch ki lambaai kitni hoti hai?',opts:['18 yards','20 yards','22 yards','24 yards'],ans:2,exp:'Cricket pitch ki official lambaai 22 yards hoti hai.'},
+{cat:'cricket',diff:'basic',q:'DRS ka poora naam kya hai cricket mein?',opts:['Decision Review System','Direct Review System','Digital Review Setup','Decision Referee System'],ans:0,exp:'DRS ka matlab Decision Review System hai.'},
+{cat:'cricket',diff:'basic',q:'T20 cricket mein ek team kitne overs khelti hai?',opts:['10','15','20','25'],ans:2,exp:'T20 cricket mein har team ko 20 overs milte hain.'},
+{cat:'cricket',diff:'basic',q:'Cricket mein "Golden Duck" kya hota hai?',opts:['First ball pe out hona','6 ball pe out','Bina scoring ke retire','Jab captain out ho'],ans:0,exp:'Jab batsman pehli hi ball pe 0 runs pe out ho use "Golden Duck" kaha jaata hai.'},
+{cat:'cricket',diff:'basic',q:'Cricket mein "Maiden Over" kab hota hai?',opts:['Jab 6 runs ban jaayein','Jab poora over bina run ke ho','Jab 2 wicket girayein','Jab no-ball ho'],ans:1,exp:'Maiden over tab hota hai jab poore over mein koi run na bane — wicket ho sakta hai.'},
+{cat:'cricket',diff:'ultra',q:'Sachin Tendulkar ne Test cricket mein kitne runs banaye hain?',opts:['14,234','15,921','15,128','13,500'],ans:1,exp:'Sachin Tendulkar ne Test cricket mein 15,921 runs banaye — yeh world record hai.'},
+{cat:'cricket',diff:'ultra',q:'India ne pahli baar ODI World Cup kab jeeta?',opts:['1975','1979','1983','1987'],ans:2,exp:'India ne 1983 mein Kapil Dev ki captaincy mein pehla World Cup jeeta.'},
+{cat:'cricket',diff:'ultra',q:'Test cricket mein sabse zyada wickets lene wale kaun hain?',opts:['Shane Warne','Anil Kumble','Muttiah Muralitharan','James Anderson'],ans:2,exp:'Muttiah Muralitharan (Sri Lanka) ne Test cricket mein 800 wickets liye — world record.'},
+{cat:'cricket',diff:'ultra',q:'"The Wall" kis Indian cricketer ka nickname hai?',opts:['Rahul Dravid','VVS Laxman','Sachin Tendulkar','Sourav Ganguly'],ans:0,exp:'Rahul Dravid ko "The Wall" kaha jaata hai unki solid defence ki wajah se.'},
+{cat:'cricket',diff:'ultra',q:'Pehla T20 World Cup kab aur kahan hua?',opts:['2005 England','2006 West Indies','2007 South Africa','2008 Sri Lanka'],ans:2,exp:'Pehla ICC T20 World Cup 2007 mein South Africa mein hua — India ne Pakistan ko final mein harakar jeeta.'},
+{cat:'cricket',diff:'ultra',q:'Fastest ODI century record kisne banaya?',opts:['AB de Villiers','Corey Anderson','Shahid Afridi','Chris Gayle'],ans:0,exp:'AB de Villiers ne 2015 mein sirf 31 balls mein ODI century banayi.'},
+{cat:'cricket',diff:'ultra',q:'Ashes series kiske beech kheli jaati hai?',opts:['India vs Pakistan','England vs Australia','West Indies vs South Africa','NZ vs Sri Lanka'],ans:1,exp:'Ashes cricket series England aur Australia ke beech kheli jaati hai — shuru 1882 se.'},
+{cat:'cricket',diff:'ultra',q:'Wankhede Stadium kahan hai?',opts:['Delhi','Kolkata','Mumbai','Chennai'],ans:2,exp:'Wankhede Stadium Mumbai mein hai. 2011 World Cup Final yahan hua tha.'},
+{cat:'cricket',diff:'ultra',q:'Rohit Sharma ka ODI mein highest individual score kya hai?',opts:['209','250','264','200'],ans:2,exp:'Rohit Sharma ne 2014 mein Sri Lanka ke khilaaf 264 runs banaye — ODI highest individual score.'},
+{cat:'cricket',diff:'ultra',q:'IPL mein sabse zyada centuries Virat Kohli ne banayi hain — yeh kitni hain approx?',opts:['4','7','8','5'],ans:1,exp:'Virat Kohli IPL mein 7+ centuries ke saath top scorer rhe hain overall bhi.'},
+{cat:'cricket',diff:'max',q:'Bradman ka Test batting average kya tha?',opts:['95.14','99.94','87.65','103.22'],ans:1,exp:'Don Bradman ka Test average 99.94 tha — cricket history mein sabse zyada.'},
+{cat:'cricket',diff:'max',q:'England ka highest Test team score kaunsa hai?',opts:['903/7 d','952/6 d','849/9 d','876/5 d'],ans:0,exp:'England ne 1938 mein Australia ke khilaaf 903/7 declared banaye — Test ka highest team score.'},
+{cat:'cricket',diff:'max',q:'Nelson kya hota hai cricket mein?',opts:['Fielder position','111 ya 1111 score','LBW type','Umpire signal'],ans:1,exp:'"Nelson" score 111 ko kaha jaata hai — superstition hai ki yeh unlucky hota hai.'},
+{cat:'cricket',diff:'max',q:'Beamer kya hota hai cricket mein?',opts:['Low full toss','High full toss above waist without bouncing','Short pitch delivery','Reverse swing'],ans:1,exp:'Beamer ek no-ball hota hai jab ball bounce kiye bina batsman ki waist se upar aata hai.'},
+{cat:'cricket',diff:'max',q:'Test cricket mein sabse zyada centuries kiske hain?',opts:['Ricky Ponting','Brian Lara','Jacques Kallis','Sachin Tendulkar'],ans:3,exp:'Sachin Tendulkar ke naam Test cricket mein 51 centuries hain — world record.'},
+{cat:'cricket',diff:'max',q:'Pehli international cricket match kab kheli gayi?',opts:['1844','1877','1864','1900'],ans:0,exp:'Pehli recorded international cricket match 1844 mein USA aur Canada ke beech kheli gayi.'},
+{cat:'gk',diff:'basic',q:'India ki rajdhani kya hai?',opts:['Mumbai','Kolkata','New Delhi','Chennai'],ans:2,exp:'New Delhi India ki rajdhani hai. 1911 mein Calcutta se shift ki gayi.'},
+{cat:'gk',diff:'basic',q:'India ka rashtriya pakshi kaun sa hai?',opts:['Sparrow','Peacock','Parrot','Eagle'],ans:1,exp:'Peacock (Mor) India ka rashtriya pakshi hai — 1963 mein declare kiya gaya.'},
+{cat:'gk',diff:'basic',q:'Bharat ka sabse bada rajya area mein kaun sa hai?',opts:['Maharashtra','Madhya Pradesh','Rajasthan','Uttar Pradesh'],ans:2,exp:'Rajasthan India ka sabse bada state hai area ke hisaab se.'},
+{cat:'gk',diff:'basic',q:'Mahatma Gandhi ki janam tithi kab hai?',opts:['15 August','26 January','2 October','30 January'],ans:2,exp:'Mahatma Gandhi ka janm 2 October 1869 ko hua tha.'},
+{cat:'gk',diff:'basic',q:'India mein kitne rajya hain? (2024)',opts:['25','28','29','30'],ans:1,exp:'2024 tak India mein 28 rajya aur 8 kendra shasit pradesh hain.'},
+{cat:'gk',diff:'basic',q:'Duniya ka sabse bada mahasagar kaun sa hai?',opts:['Atlantic','Indian','Arctic','Pacific'],ans:3,exp:'Pacific Ocean duniya ka sabse bada mahasagar hai.'},
+{cat:'gk',diff:'basic',q:'Olympic games mein kitne rings hain?',opts:['4','5','6','7'],ans:1,exp:'Olympic flag mein 5 rings hain jo 5 continents represent karte hain.'},
+{cat:'gk',diff:'basic',q:'India ka rashtriya phool kaun sa hai?',opts:['Rose','Lotus','Jasmine','Sunflower'],ans:1,exp:'Lotus (Kamal) India ka rashtriya phool hai.'},
+{cat:'gk',diff:'basic',q:'Bharat ki sabse badi nadi kaun si hai?',opts:['Yamuna','Godavari','Ganga','Brahmaputra'],ans:2,exp:'Ganga India ki sabse badi nadi hai.'},
+{cat:'gk',diff:'basic',q:'Duniya ka sabse bada desh kaunsa hai?',opts:['China','Canada','Russia','USA'],ans:2,exp:'Russia duniya ka sabse bada desh hai area ke hisaab se — 17 million sq km.'},
+{cat:'gk',diff:'ultra',q:'India ka sabse pehla Prime Minister kaun tha?',opts:['Sardar Patel','Dr. Rajendra Prasad','Jawaharlal Nehru','Lal Bahadur Shastri'],ans:2,exp:'Jawaharlal Nehru India ke pehle Prime Minister the — 1947 se 1964 tak.'},
+{cat:'gk',diff:'ultra',q:'UN mein kitne member countries hain?',opts:['185','193','197','200'],ans:1,exp:'2024 tak United Nations mein 193 member countries hain.'},
+{cat:'gk',diff:'ultra',q:'Chandrayaan-3 kab chand pe land kiya?',opts:['July 2023','August 2023','September 2023','October 2023'],ans:1,exp:'Chandrayaan-3 ne 23 August 2023 ko chand ke south pole ke paas land kiya.'},
+{cat:'gk',diff:'ultra',q:'ISRO ka headquarter kahan hai?',opts:['Mumbai','Hyderabad','Bengaluru','Chennai'],ans:2,exp:'ISRO ka headquarter Bengaluru (Bangalore) mein hai.'},
+{cat:'gk',diff:'ultra',q:'Article 370 kab hataya gaya?',opts:['Aug 5 2018','Aug 5 2019','Jan 26 2020','Aug 15 2019'],ans:1,exp:'Article 370 ko 5 August 2019 ko hataya gaya.'},
+{cat:'gk',diff:'ultra',q:'G20 ka 2023 summit kahan hua?',opts:['Tokyo','Paris','New Delhi','London'],ans:2,exp:'G20 Summit 2023 New Delhi mein hua — India pehli baar host tha.'},
+{cat:'gk',diff:'ultra',q:'India ka sabse uncha peak kaunsa hai?',opts:['Mt. Everest','K2','Kangchenjunga','Nanda Devi'],ans:2,exp:'Kangchenjunga (8,586m) India ka sabse uncha mountain hai.'},
+{cat:'gk',diff:'ultra',q:'Sachin Tendulkar ko Bharat Ratna kab mila?',opts:['2011','2012','2013','2014'],ans:3,exp:'Sachin Tendulkar ko 2014 mein Bharat Ratna mila — cricket mein pehle aur abhi tak ek hi.'},
+{cat:'gk',diff:'max',q:'Preamble mein "Secular" aur "Socialist" kab joda gaya?',opts:['1947','1950','1976','1985'],ans:2,exp:'1976 mein 42nd Constitutional Amendment se "Secular" aur "Socialist" Preamble mein aaya.'},
+{cat:'gk',diff:'max',q:'Duniya mein sabse chhota desh kaunsa hai?',opts:['Monaco','San Marino','Vatican City','Liechtenstein'],ans:2,exp:'Vatican City duniya ka sabse chhota desh hai — sirf 0.44 sq km.'},
+{cat:'gk',diff:'max',q:'WTO ki sthapna kab hui?',opts:['1985','1990','1995','2000'],ans:2,exp:'World Trade Organization (WTO) ki sthapna 1 January 1995 ko hui.'},
+{cat:'gk',diff:'max',q:'India ka sabse purana High Court kaun sa hai?',opts:['Bombay HC','Calcutta HC','Madras HC','Allahabad HC'],ans:1,exp:'Calcutta High Court (est. 1862) India ka sabse purana High Court hai.'},
+{cat:'gk',diff:'max',q:'International Court of Justice kahan hai?',opts:['Geneva','New York','Brussels','The Hague'],ans:3,exp:'ICJ The Hague, Netherlands mein hai — UN ka main judicial body.'},
+{cat:'science',diff:'basic',q:'Paani ka chemical formula kya hai?',opts:['CO2','H2O','NaCl','O2'],ans:1,exp:'Paani ka chemical formula H2O hai — 2 Hydrogen aur 1 Oxygen atom.'},
+{cat:'science',diff:'basic',q:'Duniya mein sabse tejz running animal kaun sa hai?',opts:['Lion','Cheetah','Horse','Tiger'],ans:1,exp:'Cheetah duniya ka sabse tez daudne wala jaanwar hai — 112 km/h.'},
+{cat:'science',diff:'basic',q:'Hamare solar system mein kitne planets hain?',opts:['7','8','9','10'],ans:1,exp:'Solar system mein 8 planets hain. Pluto 2006 mein dwarf planet bana.'},
+{cat:'science',diff:'basic',q:'Sabse halka element kaun sa hai?',opts:['Helium','Oxygen','Hydrogen','Carbon'],ans:2,exp:'Hydrogen sabse halka element hai — atomic number 1.'},
+{cat:'science',diff:'basic',q:'DNA ka poora naam kya hai?',opts:['Deoxyribose Nucleic Acid','Direct Nucleic Acid','Deoxyribonucleic Acid','Divided Nucleic Acid'],ans:2,exp:'DNA ka poora naam Deoxyribonucleic Acid hai.'},
+{cat:'science',diff:'basic',q:'Sabse bada planet solar system mein kaun sa hai?',opts:['Saturn','Neptune','Jupiter','Uranus'],ans:2,exp:'Jupiter solar system ka sabse bada planet hai.'},
+{cat:'science',diff:'basic',q:'Aam ka scientific naam kya hai?',opts:['Mangifera indica','Citrus limon','Solanum lycopersicum','Musa paradisiaca'],ans:0,exp:'Aam ka scientific naam Mangifera indica hai.'},
+{cat:'science',diff:'ultra',q:'Newton ka 3rd law kya hai?',opts:['F=ma','Every action has equal opposite reaction','Energy conserved','Light speed constant'],ans:1,exp:'Newton ka 3rd law: "Har action ke liye equal aur opposite reaction hoti hai."'},
+{cat:'science',diff:'ultra',q:'Human body mein kitni haddiyan hoti hain?',opts:['204','206','208','212'],ans:1,exp:'Adult human body mein 206 haddiyan hoti hain.'},
+{cat:'science',diff:'ultra',q:'Photosynthesis mein kya banta hai?',opts:['Oxygen aur Protein','Glucose aur Oxygen','Water aur Carbon','Nitrogen aur Sugar'],ans:1,exp:'Photosynthesis mein plants CO2+H2O+light se Glucose aur Oxygen banate hain.'},
+{cat:'science',diff:'ultra',q:'Wi-Fi ka poora naam kya hai?',opts:['Wireless Fidelity','Wide Frequency','Wireless Field','Web Interface'],ans:0,exp:'Wi-Fi ka poora naam Wireless Fidelity hai.'},
+{cat:'science',diff:'ultra',q:'AI mein "Deep Learning" kya hai?',opts:['Same as ML','ML ka subset using neural networks','Alag field hai','Hardware technology'],ans:1,exp:'Deep Learning, Machine Learning ka subset hai jisme neural networks use hoti hain.'},
+{cat:'science',diff:'max',q:'Black hole ki "Event Horizon" kya hoti hai?',opts:['Black hole ka center','Point jahan se light bhi nahi nikal sakti','Radiation zone','Outer ring'],ans:1,exp:'Event Horizon woh boundary hai jiske andar se kuch bhi — light bhi — bahar nahi nikal sakta.'},
+{cat:'science',diff:'max',q:'CRISPR-Cas9 kya hai?',opts:['Virus naam','Gene editing tool','Protein supplement','Computer algorithm'],ans:1,exp:'CRISPR-Cas9 ek revolutionary gene editing technology hai. 2020 mein Nobel Prize mila.'},
+{cat:'science',diff:'max',q:'Schrodinger Cat experiment kya prove karta hai?',opts:['Cats ki intelligence','Quantum superposition concept','Radiation effects','Wave theory'],ans:1,exp:'Schrodinger Cat ek thought experiment hai jo quantum superposition samjhaata hai.'},
+{cat:'history',diff:'basic',q:'India ko British rule se azaadi kab mili?',opts:['15 Aug 1945','15 Aug 1947','26 Jan 1950','15 Aug 1948'],ans:1,exp:'India 15 August 1947 ko British rule se azaad hua.'},
+{cat:'history',diff:'basic',q:'Taj Mahal kisne banwaya tha?',opts:['Akbar','Aurangzeb','Shah Jahan','Humayun'],ans:2,exp:'Taj Mahal Mughal Emperor Shah Jahan ne 1632-1653 ke beech banwaya.'},
+{cat:'history',diff:'basic',q:'Bhagat Singh ko kab faansi di gayi?',opts:['23 March 1930','23 March 1931','15 Aug 1947','26 Jan 1930'],ans:1,exp:'Bhagat Singh, Sukhdev aur Rajguru ko 23 March 1931 ko faansi di gayi.'},
+{cat:'history',diff:'basic',q:'Rabindranath Tagore ko Nobel Prize kab mila?',opts:['1910','1913','1920','1925'],ans:1,exp:'Rabindranath Tagore ko 1913 mein Nobel Prize in Literature mila — Gitanjali ke liye.'},
+{cat:'history',diff:'basic',q:'India Gate kab banaya gaya?',opts:['1921','1931','1947','1951'],ans:1,exp:'India Gate 1931 mein banaya gaya — World War I mein shaheed soldiers ki yaad mein.'},
+{cat:'history',diff:'ultra',q:'Dandi March kab shuru hua?',opts:['12 March 1930','26 Jan 1930','15 Aug 1930','2 Oct 1930'],ans:0,exp:'Dandi March 12 March 1930 ko Gandhiji ne Sabarmati Ashram se shuru kiya.'},
+{cat:'history',diff:'ultra',q:'Battle of Plassey kab hua?',opts:['1757','1764','1775','1800'],ans:0,exp:'Battle of Plassey 23 June 1757 mein hua — British East India Company ne Bengal par control kiya.'},
+{cat:'history',diff:'ultra',q:'"Swaraj mera janmasiddh adhikar hai" kisne kaha?',opts:['Mahatma Gandhi','Bal Gangadhar Tilak','Nehru','Bose'],ans:1,exp:'"Swaraj is my birth right" Bal Gangadhar Tilak ne kaha tha.'},
+{cat:'history',diff:'ultra',q:'INA ke supreme commander kaun bane?',opts:['Bhagat Singh','Subhas Chandra Bose','Mohan Singh','Rash Behari Bose'],ans:1,exp:'Subhas Chandra Bose 1943 mein INA ke supreme commander bane.'},
+{cat:'history',diff:'ultra',q:'Quit India Movement kab shuru hua?',opts:['8 Aug 1940','8 Aug 1942','15 Aug 1942','26 Jan 1942'],ans:1,exp:'Quit India Movement 8 August 1942 ko shuru hua — "Do or Die" naara diya.'},
+{cat:'history',diff:'max',q:'Harappa civilization ka main period kab ka tha?',opts:['5000-3000 BCE','3300-1300 BCE','2000-1000 BCE','1000-500 BCE'],ans:1,exp:'Harappan Civilization approximately 3300-1300 BCE mein thi.'},
+{cat:'history',diff:'max',q:'Mughal empire ka aakhri emperor kaun tha?',opts:['Aurangzeb','Shah Jahan II','Bahadur Shah Zafar','Muhammad Shah'],ans:2,exp:'Bahadur Shah Zafar Mughal empire ke aakhri emperor the — 1857 ki kranti ke baad.'},
+{cat:'history',diff:'max',q:'Chanakya Arthashastra kab likha maana jaata hai?',opts:['6th century BCE','4th century BCE','2nd century BCE','1st century CE'],ans:1,exp:'Chanakya ne Arthashastra approximately 4th century BCE mein likha.'},
+];
+
+/* ════════════════
+   STATE
+════════════════ */
+var selDiff='basic', selCat='mixed', selNum=10;
+var questions=[], cur=0, score=0, correct=0, wrong=0, skipped=0;
+var answered=false, timerId=null, timeLeft=15;
+var TIMES={basic:20,ultra:15,max:10};
+
+function pickDiff(btn){
+  selDiff=btn.getAttribute('data-diff');
+  document.querySelectorAll('[data-diff]').forEach(function(b){
+    b.classList.remove('selected','sel-green','sel-amber','sel-red');
+  });
+  var cls=selDiff==='basic'?'sel-green':selDiff==='ultra'?'sel-amber':'sel-red';
+  btn.classList.add('selected',cls);
+}
+function pickCat(btn){
+  selCat=btn.getAttribute('data-cat');
+  document.querySelectorAll('[data-cat]').forEach(function(b){ b.classList.remove('selected'); });
+  btn.classList.add('selected');
+}
+function pickNum(btn){
+  selNum=parseInt(btn.getAttribute('data-num'));
+  document.querySelectorAll('[data-num]').forEach(function(b){ b.classList.remove('selected'); });
+  btn.classList.add('selected');
+}
+
+function shuffle(a){ return a.slice().sort(function(){ return Math.random()-.5; }); }
+
+function startQuiz(){
+  var pool=DB.filter(function(q){
+    var dm=q.diff===selDiff;
+    var cm=selCat==='mixed'||q.cat===selCat;
+    return dm&&cm;
+  });
+  if(pool.length<5) pool=DB.filter(function(q){ return selCat==='mixed'||q.cat===selCat; });
+  pool=shuffle(pool);
+  questions=pool.slice(0,Math.min(selNum,pool.length));
+  cur=0;score=0;correct=0;wrong=0;skipped=0;
+
+  /* Diff badge */
+  var dc={basic:'background:#eef7f2;color:#2d7a4f;border:1px solid #b3dfc5',ultra:'background:#fff8e6;color:#c47f00;border:1px solid #fcd66b',max:'background:#fff0f0;color:#c53030;border:1px solid #fbb'};
+  var dl={basic:'Basic',ultra:'Ultra',max:'Max'};
+  var dt=document.getElementById('diffTag');
+  dt.textContent='🎯 '+dl[selDiff];
+  dt.style.cssText=dc[selDiff]+';border-radius:100px;padding:5px 12px;font-size:11px;font-weight:600;';
+
+  var cl={mixed:'background:#f0ecff;color:#6b21a8;border:1px solid #d8b4fe',cricket:'background:#eef4ff;color:#1a56a0;border:1px solid #bfdbfe',gk:'background:#f5f3ff;color:#6d28d9;border:1px solid #ddd6fe',science:'background:#ecfeff;color:#0e7490;border:1px solid #a5f3fc',history:'background:#fff7ed;color:#c2410c;border:1px solid #fed7aa'};
+  var clb={mixed:'All Mixed',cricket:'🏏 Cricket',gk:'🌍 GK',science:'🔬 Science',history:'📜 History'};
+  var ct=document.getElementById('catTag');
+  ct.textContent=clb[selCat];
+  ct.style.cssText=(cl[selCat]||cl.mixed)+';border-radius:100px;padding:5px 12px;font-size:11px;font-weight:600;';
+
+  showScreen('quizScreen');
+  loadQ();
+}
+
+function loadQ(){
+  if(cur>=questions.length){ showResult(); return; }
+  answered=false;
+  clearInterval(timerId);
+  var q=questions[cur];
+  var tot=questions.length;
+
+  document.getElementById('qNum').textContent='Question '+(cur+1)+' of '+tot;
+  document.getElementById('qDoneCount').textContent=cur+' answered';
+  document.getElementById('pFill').style.width=(cur/tot*100)+'%';
+  document.getElementById('scoreDisp').textContent=score;
+
+  var catLabels={cricket:'Cricket',gk:'General Knowledge',science:'Science',history:'History'};
+  document.getElementById('qEye').textContent=catLabels[q.cat]+' · '+q.diff.charAt(0).toUpperCase()+q.diff.slice(1);
+  document.getElementById('qText').textContent=q.q;
+  document.getElementById('expBox').className='explanation-box';
+
+  var nb=document.getElementById('nextBtn');
+  nb.className='next-button';
+  nb.textContent='Next Question →';
+
+  var ol=document.getElementById('optsList');
+  ol.innerHTML='';
+  var labs=['A','B','C','D'];
+  q.opts.forEach(function(opt,i){
+    var btn=document.createElement('button');
+    btn.className='opt-btn';
+    btn.innerHTML='<div class="opt-circle">'+labs[i]+'</div><div class="opt-text">'+opt+'</div>';
+    btn.addEventListener('click',function(){ selectAns(i); });
+    ol.appendChild(btn);
+  });
+
+  timeLeft=TIMES[selDiff]||15;
+  updateTimer();
+  timerId=setInterval(function(){
+    timeLeft--;
+    updateTimer();
+    if(timeLeft<=0){ clearInterval(timerId); timeOut(); }
+  },1000);
+}
+
+function updateTimer(){
+  var max=TIMES[selDiff]||15;
+  var pct=timeLeft/max*100;
+  var fill=document.getElementById('tFill');
+  fill.style.width=pct+'%';
+  fill.style.background=pct>60?'#2d7a4f':pct>30?'#c47f00':'#c53030';
+  var tc=document.getElementById('tCount');
+  tc.textContent=timeLeft;
+  tc.style.color=pct>60?'#2d7a4f':pct>30?'#c47f00':'#c53030';
+}
+
+function selectAns(idx){
+  if(answered) return;
+  answered=true;
+  clearInterval(timerId);
+  var q=questions[cur];
+  var btns=document.querySelectorAll('.opt-btn');
+  btns.forEach(function(b){ b.disabled=true; });
+  btns[q.ans].classList.add('correct');
+  if(idx===q.ans){
+    score+=selDiff==='basic'?10:selDiff==='ultra'?20:30;
+    correct++;
+  } else {
+    btns[idx].classList.add('wrong');
+    wrong++;
+  }
+  document.getElementById('scoreDisp').textContent=score;
+  var eb=document.getElementById('expBox');
+  eb.innerHTML=(idx===q.ans?'✅ Correct! ':'❌ Wrong! ')+q.exp;
+  eb.className='explanation-box show';
+  var nb=document.getElementById('nextBtn');
+  nb.className='next-button show';
+  if(cur===questions.length-1) nb.textContent='See Result 🏆';
+}
+
+function timeOut(){
+  if(answered) return;
+  answered=true;
+  skipped++;
+  var q=questions[cur];
+  document.querySelectorAll('.opt-btn').forEach(function(b){ b.disabled=true; });
+  document.querySelectorAll('.opt-btn')[q.ans].classList.add('correct');
+  var eb=document.getElementById('expBox');
+  eb.innerHTML='⏰ Time up! Answer was: '+q.opts[q.ans]+'. '+q.exp;
+  eb.className='explanation-box show';
+  var nb=document.getElementById('nextBtn');
+  nb.className='next-button show';
+  if(cur===questions.length-1) nb.textContent='See Result 🏆';
+}
+
+function nextQ(){ cur++; loadQ(); }
+
+function showResult(){
+  clearInterval(timerId);
+  var tot=questions.length;
+  var maxSc=tot*(selDiff==='basic'?10:selDiff==='ultra'?20:30);
+  var pct=Math.round(score/maxSc*100);
+  var em,hd,tl,gr;
+  if(pct>=90){em='🏆';hd='Outstanding!';tl='You are a true champion!';gr='S — Legend';}
+  else if(pct>=80){em='🌟';hd='Excellent!';tl='That was a brilliant performance.';gr='A+ — Excellent';}
+  else if(pct>=65){em='🎉';hd='Well Done!';tl='Really solid — you know your stuff.';gr='A — Great';}
+  else if(pct>=50){em='👍';hd='Good Job!';tl='Not bad at all!';gr='B — Good';}
+  else if(pct>=35){em='😊';hd='Keep Going!';tl='A little more practice and you\'ll ace it.';gr='C — Average';}
+  else{em='📚';hd='Keep Learning!';tl='Don\'t worry — every attempt makes you better!';gr='D — Needs Work';}
+  document.getElementById('resIcon').textContent=em;
+  document.getElementById('resHeading').textContent=hd;
+  document.getElementById('resTagline').textContent=tl;
+  document.getElementById('resScore').textContent=score+' / '+maxSc;
+  document.getElementById('resPct').textContent=pct+'% accuracy';
+  document.getElementById('rgC').textContent=correct;
+  document.getElementById('rgW').textContent=wrong;
+  document.getElementById('rgS').textContent=skipped;
+  var gc=pct>=65?'var(--green)':pct>=35?'var(--amber)':'var(--red)';
+  document.getElementById('resGrade').textContent=gr;
+  document.getElementById('resGrade').style.color=gc;
+  document.getElementById('resScore').style.color=gc;
+  showScreen('resultScreen');
+}
+
+function goHome(){ clearInterval(timerId); showScreen('homeScreen'); }
+function replayQ(){ clearInterval(timerId); startQuiz(); }
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(function(s){
+    s.classList.remove('active');
+  });
+  document.getElementById(id).classList.add('active');
+}
+</script>
+</body>
+</html>
